@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kochamnoelietuleszczu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5;
+      color: #8B0000;
+      position: relative;
+    }
+
+    header {
+      margin-top: 20px;
+      padding-bottom: 20px;
+      position: relative;
+    }
+
+    /* Jamnik na środku */
+    #jamnik {
+      width: 10cm;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      display: block;
+      margin: 10px auto;
+    }
+
+    /* Kotki po lewej */
+    .cats-container {
+      position: absolute;
+      left: 20px;
+      top: 50px;
+      text-align: center;
+    }
+
+    #cats {
+      width: 20cm;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* Twoje zdjęcie po prawej i kopie */
+    #myphoto, #myphoto-copy1, #myphoto-copy2 {
+      position: absolute;
+      right: 20px;
+      width: 20cm;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      display: block;
+    }
+
+    #myphoto {
+      top: 50px;
+    }
+
+    #myphoto-copy1 {
+      top: 300px; /* pierwsza kopia pod oryginałem */
+    }
+
+    #myphoto-copy2 {
+      top: 550px; /* druga kopia pod pierwszą kopią */
+    }
+
+    .question {
+      margin-top: 20px;
+      font-size: 1.5em;
+    }
+
+    .buttons {
+      margin-top: 10px;
+    }
+
+    button {
+      font-size: 1.2em;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    #answerSection {
+      margin-top: 20px;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Moja strona</h1>
+
+    <!-- Kotki po lewej -->
+    <div class="cats-container">
+      <img src="kotki.jpg" id="cats" alt="Słodkie kotki">
+      <div>US?????</div>
+    </div>
+
+    <!-- Jamnik na środku -->
+    <img src="jamnik.jpg" id="jamnik" alt="Jamnik">
+
+    <!-- Twoje zdjęcie po prawej i kopie -->
+    <img src="us.png" id="myphoto" alt="Nasze zdjęcie">
+    <img src="uss.png" id="myphoto-copy1" alt="Nasze zdjęcie">
+    <img src="ja.png" id="myphoto-copy2" alt="Nasze zdjęcie">
+
+    <!-- Pytanie i odpowiedzi pod jamnikiem -->
+    <div id="questionSection">
+      <div class="question">Czy kochasz mnie mocniej?</div>
+      <div class="buttons">
+        <button onclick="answerYes()">Tak</button>
+        <button onclick="answerNo()">Nie</button>
+      </div>
+    </div>
+
+    <div id="answerSection" style="display:none;"></div>
+  </header>
+
+  <script>
+    function answerYes() {
+      document.getElementById('questionSection').style.display = 'none';
+      document.getElementById('answerSection').style.display = 'block';
+      document.getElementById('answerSection').textContent = 'Ja mocniej ❤️';
+    }
+
+    function answerNo() {
+      document.getElementById('questionSection').style.display = 'none';
+      document.getElementById('answerSection').style.display = 'block';
+      document.getElementById('answerSection').textContent = 'Wygrałem 😎';
+    }
+  </script>
+</body>
+</html>
